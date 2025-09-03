@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Budget Tracker</title>
+  <style>
+    body {
+      background: #f7f7fa;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 24px 32px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.07);
+    }
+    h1 {
+      text-align: center;
+      color: #3a3a50;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      justify-content: center;
+    }
+    input, select, button {
+      padding: 8px 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #e1e1e6;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #89b4fa;
+      background: #f0f4fa;
+    }
+    button {
+      background: #89b4fa;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #5788d6;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      margin-bottom: 18px;
+      background: #f9fbfd;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e1e1e6;
+      text-align: left;
+    }
+    th {
+      background: #f0f4fa;
+      color: #6e6e8c;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    #total {
+      text-align: right;
+      margin-top: 12px;
+      color: #263388;
+      font-weight: bold;
+      font-size: 1.08rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Personal Budget Tracker</h1>
+    <form id="budget-form">
+      <input type="date" id="date" required>
+      <input type="text" id="category" placeholder="Category" required>
+      <input type="number" id="amount" placeholder="Amount" required>
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+    <div id="total">Current Balance: ₹0</div>
+  </div>
+  <script>
+    const form = document.getElementById('budget-form');
+    const tableBody = document.getElementById('table-body');
+    const totalDiv = document.getElementById('total');
+    let total = 0;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const date = document.getElementById('date').value;
+      const category = document.getElementById('category').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const type = document.getElementById('type').value;
+
+      // Add row to table
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${date}</td>
+        <td>${category}</td>
+        <td>${amount}</td>
+        <td>${type.charAt(0).toUpperCase() + type.slice(1)}</td>
+      `;
+      tableBody.appendChild(row);
+
+      // Update total
+      if (type === 'income') total += amount;
+      else total -= amount;
+
+      totalDiv.textContent = `Current Balance: ₹${total}`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
